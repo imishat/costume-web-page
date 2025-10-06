@@ -1,0 +1,2472 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Login Page Generator</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      :root {
+        --primary-color: #4e73df;
+      }
+      body {
+        font-family: "Nunito", sans-serif;
+        background-color: #f8f9fa;
+        padding: 20px;
+      }
+      .main-container {
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+      .config-panel,
+      .preview-panel {
+        background: white;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+      }
+      .preview-container {
+        min-height: 500px;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login-preview {
+        width: 90%;
+        max-width: 400px;
+        background: rgba(255, 255, 255, 0.95);
+        padding: 30px;
+        border-radius: 10px;
+      }
+      .color-option {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: inline-block;
+        cursor: pointer;
+        margin-right: 5px;
+        border: 2px solid #dee2e6;
+      }
+      .logo-preview {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 15px;
+        display: block;
+        border: 2px solid #dee2e6;
+      }
+      .btn-style-option {
+        padding: 8px 12px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        display: inline-block;
+        cursor: pointer;
+        border: 2px solid #dee2e6;
+        border-radius: 5px;
+      }
+      .field-config {
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 5px;
+        margin-bottom: 10px;
+      }
+      .size-option {
+        width: 30px;
+        height: 30px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 5px;
+        cursor: pointer;
+        border: 1px solid #dee2e6;
+        border-radius: 4px;
+      }
+      .btn-position-option {
+        padding: 8px 12px;
+        margin-right: 8px;
+        margin-bottom: 8px;
+        display: inline-block;
+        cursor: pointer;
+        border: 2px solid #dee2e6;
+        border-radius: 5px;
+        text-align: center;
+      }
+      .mobile-preview {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        z-index: 1000;
+        overflow: auto;
+      }
+      .mobile-preview-content {
+        padding: 20px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      .mobile-preview-header {
+        padding: 10px;
+        border-bottom: 1px solid #dee2e6;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .form-check-label {
+        margin-left: 5px;
+      }
+      .remember-me {
+        margin-bottom: 15px;
+      }
+      .forgot-password {
+        text-align: right;
+        margin-bottom: 15px;
+      }
+      .language-selector {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+      }
+      .dark-mode-toggle {
+        position: absolute;
+        top: 10px;
+        right: 120px;
+      }
+      .dark-mode {
+        background-color: #343a40;
+        color: #f8f9fa;
+      }
+      .dark-mode .config-panel,
+      .dark-mode .preview-panel {
+        background-color: #495057;
+        color: #f8f9fa;
+      }
+      .dark-mode .form-control,
+      .dark-mode .form-select {
+        background-color: #6c757d;
+        color: #f8f9fa;
+        border-color: #495057;
+      }
+      .dark-mode .input-group-text {
+        background-color: #6c757d;
+        color: #f8f9fa;
+        border-color: #495057;
+      }
+      .dark-mode .login-preview {
+        background-color: #495057;
+        color: #f8f9fa;
+      }
+      @media (max-width: 576px) {
+        .login-preview {
+          width: 100%;
+          max-width: none;
+          margin: 10px;
+          padding: 20px;
+        }
+        .dark-mode-toggle {
+          right: 80px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="main-container">
+      <!-- Dark Mode Toggle -->
+      <div class="dark-mode-toggle">
+        <button class="btn btn-sm btn-secondary" id="darkModeToggle">
+          <i class="fas fa-moon"></i> Dark Mode
+        </button>
+      </div>
+
+      <!-- Language Selector -->
+      <div class="language-selector">
+        <select class="form-select form-select-sm" id="languageSelect">
+          <option value="en">English</option>
+          <option value="bn">বাংলা</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+
+      <h1 class="text-center mb-4">
+        <i class="fas fa-user-lock me-2"></i>Advanced Login Page Generator
+      </h1>
+
+      <div class="row">
+        <!-- Configuration Section -->
+        <div class="col-lg-7">
+          <div class="config-panel card">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0">
+                <i class="fas fa-cogs me-2"></i>Configuration
+              </h5>
+            </div>
+            <div class="card-body">
+              <ul class="nav nav-tabs mb-3" id="configTabs">
+                <li class="nav-item">
+                  <a
+                    class="nav-link active"
+                    data-bs-toggle="tab"
+                    href="#general"
+                    >General</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#fields"
+                    >Fields</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#design"
+                    >Design</a
+                  >
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" data-bs-toggle="tab" href="#advanced"
+                    >Advanced</a
+                  >
+                </li>
+              </ul>
+
+              <div class="tab-content">
+                <!-- General Tab -->
+                <div class="tab-pane fade show active" id="general">
+                  <div class="mb-3">
+                    <label class="form-label">Page Title</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="pageTitle"
+                      value="Welcome Back"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Welcome Message</label>
+                    <textarea class="form-control" id="welcomeMessage" rows="2">
+Please sign in to continue</textarea
+                    >
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Logo Image</label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="logoUpload"
+                      accept="image/*"
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label">Logo Style</label>
+                    <select class="form-select" id="logoStyle">
+                      <option value="circle">Circular</option>
+                      <option value="square">Square</option>
+                      <option value="rounded">Rounded Corners</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Fields Tab -->
+                <div class="tab-pane fade" id="fields">
+                  <div class="mb-3 field-config">
+                    <label class="form-label">Email Field Type</label>
+                    <select class="form-select" id="emailFieldType">
+                      <option value="email">Standard Email</option>
+                      <option value="text">Text Input</option>
+                      <option value="floating">Floating Label</option>
+                      <option value="with-icon">With Icon</option>
+                      <option value="removed">Removed</option>
+                    </select>
+                    <div
+                      class="mt-2"
+                      id="emailFieldOptions"
+                      style="display: none"
+                    >
+                      <label class="form-label">Email Label</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="emailLabel"
+                        value="Email Address"
+                      />
+                      <label class="form-label mt-2">Placeholder</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="emailPlaceholder"
+                        value="Enter your email"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3 field-config">
+                    <label class="form-label">Password Field Type</label>
+                    <select class="form-select" id="passwordFieldType">
+                      <option value="password">Standard Password</option>
+                      <option value="floating">Floating Label</option>
+                      <option value="with-icon">With Icon</option>
+                      <option value="with-toggle">With Toggle</option>
+                      <option value="removed">Removed</option>
+                    </select>
+                    <div
+                      class="mt-2"
+                      id="passwordFieldOptions"
+                      style="display: none"
+                    >
+                      <label class="form-label">Password Label</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="passwordLabel"
+                        value="Password"
+                      />
+                      <label class="form-label mt-2">Placeholder</label>
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="passwordPlaceholder"
+                        value="Enter your password"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3 field-config">
+                    <label class="form-label">Additional Options</label>
+                    <div class="form-check remember-me">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="rememberMeCheck"
+                      />
+                      <label class="form-check-label" for="rememberMeCheck"
+                        >Show Remember Me checkbox</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="forgotPasswordLink"
+                      />
+                      <label class="form-check-label" for="forgotPasswordLink"
+                        >Show Forgot Password link</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="registerLink"
+                      />
+                      <label class="form-check-label" for="registerLink"
+                        >Show Register link</label
+                      >
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Design Tab -->
+                <div class="tab-pane fade" id="design">
+                  <div class="mb-3">
+                    <label class="form-label">Button Style</label>
+                    <div>
+                      <div
+                        class="btn-style-option"
+                        data-style="default"
+                        style="background-color: #4e73df; color: white"
+                        onclick="selectButtonStyle('default', '#4e73df')"
+                      >
+                        Default
+                      </div>
+                      <div
+                        class="btn-style-option"
+                        data-style="outline"
+                        style="border-color: #4e73df; color: #4e73df"
+                        onclick="selectButtonStyle('outline', '#4e73df')"
+                      >
+                        Outline
+                      </div>
+                      <div
+                        class="btn-style-option"
+                        data-style="rounded"
+                        style="
+                          background-color: #4e73df;
+                          color: white;
+                          border-radius: 20px;
+                        "
+                        onclick="selectButtonStyle('rounded', '#4e73df')"
+                      >
+                        Rounded
+                      </div>
+                      <div
+                        class="btn-style-option"
+                        data-style="gradient"
+                        style="
+                          background: linear-gradient(135deg, #4e73df, #224abe);
+                          color: white;
+                        "
+                        onclick="selectButtonStyle('gradient', '#4e73df')"
+                      >
+                        Gradient
+                      </div>
+                      <div
+                        class="btn-style-option"
+                        data-style="removed"
+                        style="
+                          background: linear-gradient(135deg, #4e73df, #224abe);
+                          color: white;
+                        "
+                        onclick="selectButtonStyle('removed', '#4e73df')"
+                      >
+                        Removed
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Button Size</label>
+                    <div>
+                      <div class="size-option" onclick="setButtonSize('sm')">
+                        S
+                      </div>
+                      <div class="size-option" onclick="setButtonSize('')">
+                        M
+                      </div>
+                      <div class="size-option" onclick="setButtonSize('lg')">
+                        L
+                      </div>
+                      <div class="size-option" onclick="setButtonSize('xl')">
+                        XL
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Button Position</label>
+                    <div>
+                      <div
+                        class="btn-position-option"
+                        style="width: 80px"
+                        onclick="setButtonPosition('left')"
+                      >
+                        <i class="fas fa-align-left"></i><br />Left
+                      </div>
+                      <div
+                        class="btn-position-option"
+                        style="width: 80px"
+                        onclick="setButtonPosition('center')"
+                      >
+                        <i class="fas fa-align-center"></i><br />Center
+                      </div>
+                      <div
+                        class="btn-position-option"
+                        style="width: 80px"
+                        onclick="setButtonPosition('right')"
+                      >
+                        <i class="fas fa-align-right"></i><br />Right
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Button Text</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="buttonText"
+                      value="Sign In"
+                    />
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Primary Color</label>
+                    <div class="d-flex align-items-center">
+                      <div
+                        class="color-option"
+                        style="background-color: #4e73df"
+                        onclick="setColor('#4e73df')"
+                      ></div>
+                      <div
+                        class="color-option"
+                        style="background-color: #1cc88a"
+                        onclick="setColor('#1cc88a')"
+                      ></div>
+                      <div
+                        class="color-option"
+                        style="background-color: #e74a3b"
+                        onclick="setColor('#e74a3b')"
+                      ></div>
+                      <input
+                        type="color"
+                        class="form-control form-control-color ms-2"
+                        id="primaryColor"
+                        value="#4e73df"
+                        style="width: 40px; height: 40px"
+                      />
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Background Image</label>
+                    <input
+                      type="file"
+                      class="form-control"
+                      id="bgUpload"
+                      accept="image/*"
+                    />
+                    <div class="form-check mt-2">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="bgBlurEffect"
+                      />
+                      <label class="form-check-label" for="bgBlurEffect"
+                        >Apply blur effect to background</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="bgDarkOverlay"
+                      />
+                      <label class="form-check-label" for="bgDarkOverlay"
+                        >Apply dark overlay to background</label
+                      >
+                    </div>
+                  </div>
+                  <div class="form-check form-switch">
+                    <input
+                      class="form-check-input"
+                      type="checkbox"
+                      id="bgCameraToggle"
+                    />
+                    <label class="form-check-label" for="bgCameraToggle">
+                      Use Camera as Background
+                    </label>
+                  </div>
+                  <div
+                    class="mt-2"
+                    id="cameraPreviewContainer"
+                    style="display: none"
+                  >
+                    <video
+                      id="cameraPreview"
+                      autoplay
+                      muted
+                      playsinline
+                      style="width: 100%; border-radius: 8px; object-fit: cover"
+                    ></video>
+                  </div>
+                </div>
+
+                <!-- Advanced Tab -->
+                <div class="tab-pane fade" id="advanced">
+                  <div class="mb-3">
+                    <label class="form-label">Form Animation</label>
+                    <select class="form-select" id="formAnimation">
+                      <option value="none">None</option>
+                      <option value="fade">Fade In</option>
+                      <option value="slide">Slide Up</option>
+                      <option value="zoom">Zoom In</option>
+                      <option value="bounce">Bounce</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Social Login Options</label>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="googleLogin"
+                      />
+                      <label class="form-check-label" for="googleLogin"
+                        >Google</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="facebookLogin"
+                      />
+                      <label class="form-check-label" for="facebookLogin"
+                        >Facebook</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="twitterLogin"
+                      />
+                      <label class="form-check-label" for="twitterLogin"
+                        >Twitter</label
+                      >
+                    </div>
+                    <div class="form-check">
+                      <input
+                        class="form-check-input"
+                        type="checkbox"
+                        id="githubLogin"
+                      />
+                      <label class="form-check-label" for="githubLogin"
+                        >GitHub</label
+                      >
+                    </div>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Form Width</label>
+                    <select class="form-select" id="formWidth">
+                      <option value="narrow">Narrow (300px)</option>
+                      <option value="normal" selected>Normal (400px)</option>
+                      <option value="wide">Wide (500px)</option>
+                      <option value="full">Full Width</option>
+                    </select>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Custom CSS</label>
+                    <textarea
+                      class="form-control"
+                      id="customCSS"
+                      rows="3"
+                      placeholder="Add your custom CSS here"
+                    ></textarea>
+                  </div>
+
+                  <div class="mb-3">
+                    <label class="form-label">Custom JavaScript</label>
+                    <textarea
+                      class="form-control"
+                      id="customJS"
+                      rows="3"
+                      placeholder="Add your custom JavaScript here"
+                    ></textarea>
+                  </div>
+                </div>
+              </div>
+
+              <button
+                class="btn btn-success w-100 mt-3"
+                onclick="generateLink()"
+              >
+                <i class="fas fa-link me-1"></i> Generate Login Page Link
+              </button>
+
+              <div class="mt-3" id="linkContainer" style="display: none">
+                <label class="form-label">Your Login Page Link:</label>
+                <div class="input-group mb-2">
+                  <a id="generatedLink" target="_blank"></a>
+                  <button
+                    class="btn btn-outline-secondary"
+                    type="button"
+                    onclick="copyLink()"
+                  >
+                    <i class="fas fa-copy"></i> Copy
+                  </button>
+                  <button
+                    class="btn btn-outline-primary"
+                    type="button"
+                    onclick="saveLink()"
+                  >
+                    <i class="fas fa-save"></i> Save
+                  </button>
+                  <button
+                    class="btn btn-outline-info"
+                    type="button"
+                    onclick="viewMobilePreview()"
+                  >
+                    <i class="fas fa-mobile-alt"></i> Mobile View
+                  </button>
+                  <button
+                    class="btn btn-outline-warning"
+                    type="button"
+                    onclick="downloadCode()"
+                  >
+                    <i class="fas fa-download"></i> Download
+                  </button>
+                </div>
+                <div class="form-check mt-2">
+                  <input
+                    class="form-check-input"
+                    type="checkbox"
+                    id="includeBootstrap"
+                  />
+                  <label class="form-check-label" for="includeBootstrap"
+                    >Include Bootstrap in download</label
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Preview Section -->
+        <div class="col-lg-5">
+          <div class="preview-panel card">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="fas fa-eye me-2"></i>Live Preview</h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="preview-container" id="previewContainer">
+                <div class="login-preview" id="loginPreviewForm">
+                  <div class="text-center mb-3">
+                    <img
+                      src=""
+                      alt="Logo"
+                      id="logoPreview"
+                      class="logo-preview"
+                      style="display: none"
+                    />
+                  </div>
+                  <h4 class="text-center mb-3" id="previewTitle">
+                    Welcome Back
+                  </h4>
+                  <p class="text-center text-muted mb-4" id="previewMessage">
+                    Please sign in to continue
+                  </p>
+
+                  <form id="previewForm">
+                    <div class="mb-3" id="emailFieldContainer">
+                      <label class="form-label">Email</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                      />
+                    </div>
+                    <div class="mb-3" id="passwordFieldContainer">
+                      <label class="form-label">Password</label>
+                      <input
+                        type="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                      />
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                      <div
+                        class="form-check remember-me"
+                        id="rememberMeContainer"
+                        style="display: none"
+                      >
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="rememberMeCheckPreview"
+                        />
+                        <label
+                          class="form-check-label"
+                          for="rememberMeCheckPreview"
+                          >Remember me</label
+                        >
+                      </div>
+                      <div
+                        class="forgot-password"
+                        id="forgotPasswordContainer"
+                        style="display: none"
+                      >
+                        <a href="#" class="text-decoration-none"
+                          >Forgot password?</a
+                        >
+                      </div>
+                    </div>
+
+                    <div id="buttonContainer" style="text-align: center">
+                      <button
+                        type="submit"
+                        class="btn"
+                        id="previewButton"
+                        style="background-color: #4e73df; color: white"
+                      >
+                        <i class="fas fa-sign-in-alt me-1"></i> Sign In
+                      </button>
+                    </div>
+
+                    <div
+                      id="registerContainer"
+                      class="text-center mt-3"
+                      style="display: none"
+                    >
+                      Don't have an account?
+                      <a href="#" class="text-decoration-none">Register</a>
+                    </div>
+
+                    <div
+                      id="socialLoginContainer"
+                      style="display: none; margin-top: 15px"
+                    >
+                      <div class="d-flex justify-content-center gap-3">
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger"
+                          style="display: none"
+                          id="googleBtn"
+                        >
+                          <i class="fab fa-google"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-primary"
+                          style="display: none"
+                          id="facebookBtn"
+                        >
+                          <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-info"
+                          style="display: none"
+                          id="twitterBtn"
+                        >
+                          <i class="fab fa-twitter"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-dark"
+                          style="display: none"
+                          id="githubBtn"
+                        >
+                          <i class="fab fa-github"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Preview Modal -->
+    <div class="mobile-preview" id="mobilePreview" style="display: none">
+      <div class="mobile-preview-header">
+        <h5>Mobile Preview</h5>
+        <button class="btn btn-sm btn-danger" onclick="closeMobilePreview()">
+          <i class="fas fa-times"></i> Close
+        </button>
+      </div>
+      <div class="mobile-preview-content">
+        <div id="mobilePreviewContent"></div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Variables
+      let logoUrl = "";
+      let bgUrl = "";
+      let primaryColor = "#4e73df";
+      let buttonStyle = "default";
+      let buttonSize = "";
+      let buttonPosition = "center";
+      let darkMode = false;
+      let savedLinks =
+        JSON.parse(localStorage.getItem("savedLoginLinks")) || [];
+      let language = "en";
+
+      // Translations
+      const translations = {
+        en: {
+          title: "Welcome Back",
+          message: "Please sign in to continue",
+          emailLabel: "Email",
+          emailPlaceholder: "Enter your email",
+          passwordLabel: "Password",
+          passwordPlaceholder: "Enter your password",
+          rememberMe: "Remember me",
+          forgotPassword: "Forgot password?",
+          signIn: "Sign In",
+          registerText: "Don't have an account? Register",
+          generateButton: "Generate Login Page Link",
+          copyButton: "Copy",
+          saveButton: "Save",
+          mobileView: "Mobile View",
+          download: "Download",
+        },
+        bn: {
+          title: "ফিরে আসার জন্য স্বাগতম",
+          message: "চালিয়ে যেতে সাইন ইন করুন",
+          emailLabel: "ইমেইল",
+          emailPlaceholder: "আপনার ইমেইল লিখুন",
+          passwordLabel: "পাসওয়ার্ড",
+          passwordPlaceholder: "আপনার পাসওয়ার্ড লিখুন",
+          rememberMe: "আমাকে মনে রাখুন",
+          forgotPassword: "পাসওয়ার্ড ভুলে গেছেন?",
+          signIn: "সাইন ইন করুন",
+          registerText: "অ্যাকাউন্ট নেই? রেজিস্টার করুন",
+          generateButton: "লগইন পেজ লিঙ্ক তৈরি করুন",
+          copyButton: "কপি করুন",
+          saveButton: "সংরক্ষণ করুন",
+          mobileView: "মোবাইল ভিউ",
+          download: "ডাউনলোড",
+        },
+        es: {
+          title: "Bienvenido de nuevo",
+          message: "Por favor inicie sesión para continuar",
+          emailLabel: "Correo electrónico",
+          emailPlaceholder: "Ingrese su correo electrónico",
+          passwordLabel: "Contraseña",
+          passwordPlaceholder: "Ingrese su contraseña",
+          rememberMe: "Recuérdame",
+          forgotPassword: "¿Olvidó su contraseña?",
+          signIn: "Iniciar sesión",
+          registerText: "¿No tienes una cuenta? Regístrate",
+          generateButton: "Generar enlace de página de inicio de sesión",
+          copyButton: "Copiar",
+          saveButton: "Guardar",
+          mobileView: "Vista móvil",
+          download: "Descargar",
+        },
+        fr: {
+          title: "Content de te revoir",
+          message: "Veuillez vous connecter pour continuer",
+          emailLabel: "Email",
+          emailPlaceholder: "Entrez votre email",
+          passwordLabel: "Mot de passe",
+          passwordPlaceholder: "Entrez votre mot de passe",
+          rememberMe: "Se souvenir de moi",
+          forgotPassword: "Mot de passe oublié?",
+          signIn: "Se connecter",
+          registerText: "Vous n'avez pas de compte? S'inscrire",
+          generateButton: "Générer un lien de page de connexion",
+          copyButton: "Copier",
+          saveButton: "Sauvegarder",
+          mobileView: "Vue mobile",
+          download: "Télécharger",
+        },
+      };
+
+      // Initialize event listeners
+      document.addEventListener("DOMContentLoaded", function () {
+        // General inputs
+        document
+          .getElementById("pageTitle")
+          .addEventListener("input", updatePreview);
+        document
+          .getElementById("welcomeMessage")
+          .addEventListener("input", updatePreview);
+        document
+          .getElementById("buttonText")
+          .addEventListener("input", updatePreview);
+        document
+          .getElementById("primaryColor")
+          .addEventListener("input", updateColor);
+        document
+          .getElementById("logoStyle")
+          .addEventListener("change", updateLogoStyle);
+
+        // Field type changes
+        document
+          .getElementById("emailFieldType")
+          .addEventListener("change", function () {
+            document.getElementById("emailFieldOptions").style.display =
+              this.value === "floating" || this.value === "with-icon"
+                ? "block"
+                : "none";
+            updateEmailField();
+          });
+
+        document
+          .getElementById("passwordFieldType")
+          .addEventListener("change", function () {
+            document.getElementById("passwordFieldOptions").style.display =
+              this.value === "floating" ||
+              this.value === "with-icon" ||
+              this.value === "with-toggle"
+                ? "block"
+                : "none";
+            updatePasswordField();
+          });
+
+        // Field option changes
+        document
+          .getElementById("emailLabel")
+          .addEventListener("input", updateEmailField);
+        document
+          .getElementById("emailPlaceholder")
+          .addEventListener("input", updateEmailField);
+        document
+          .getElementById("passwordLabel")
+          .addEventListener("input", updatePasswordField);
+        document
+          .getElementById("passwordPlaceholder")
+          .addEventListener("input", updatePasswordField);
+
+        // Additional options
+        document
+          .getElementById("rememberMeCheck")
+          .addEventListener("change", updateAdditionalOptions);
+        document
+          .getElementById("forgotPasswordLink")
+          .addEventListener("change", updateAdditionalOptions);
+        document
+          .getElementById("registerLink")
+          .addEventListener("change", updateAdditionalOptions);
+        document
+          .getElementById("bgBlurEffect")
+          .addEventListener("change", updatePreview);
+        document
+          .getElementById("bgDarkOverlay")
+          .addEventListener("change", updatePreview);
+
+        // Advanced options
+        document
+          .getElementById("formAnimation")
+          .addEventListener("change", updatePreview);
+        document
+          .getElementById("googleLogin")
+          .addEventListener("change", updateSocialLogins);
+        document
+          .getElementById("facebookLogin")
+          .addEventListener("change", updateSocialLogins);
+        document
+          .getElementById("twitterLogin")
+          .addEventListener("change", updateSocialLogins);
+        document
+          .getElementById("githubLogin")
+          .addEventListener("change", updateSocialLogins);
+        document
+          .getElementById("formWidth")
+          .addEventListener("change", updateFormWidth);
+
+        // File uploads
+        document
+          .getElementById("logoUpload")
+          .addEventListener("change", handleLogoUpload);
+        document
+          .getElementById("bgUpload")
+          .addEventListener("change", handleBgUpload);
+
+        // Dark mode toggle
+        document
+          .getElementById("darkModeToggle")
+          .addEventListener("click", toggleDarkMode);
+
+        // Language selector
+        document
+          .getElementById("languageSelect")
+          .addEventListener("change", function () {
+            language = this.value;
+            updateLanguage();
+          });
+
+        // Initial preview update
+        updatePreview();
+        updateLanguage();
+      });
+
+      // Handle Logo Upload
+      function handleLogoUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          logoUrl = URL.createObjectURL(file);
+          document.getElementById("logoPreview").src = logoUrl;
+          document.getElementById("logoPreview").style.display = "block";
+          updateLogoStyle();
+        }
+      }
+
+      // Update Logo Style
+      function updateLogoStyle() {
+        const style = document.getElementById("logoStyle").value;
+        const logo = document.getElementById("logoPreview");
+
+        if (logo.style.display !== "none") {
+          switch (style) {
+            case "circle":
+              logo.style.borderRadius = "50%";
+              logo.style.width = "80px";
+              logo.style.height = "80px";
+              break;
+            case "square":
+              logo.style.borderRadius = "0";
+              logo.style.width = "100px";
+              logo.style.height = "auto";
+              break;
+            case "rounded":
+              logo.style.borderRadius = "10px";
+              logo.style.width = "100px";
+              logo.style.height = "auto";
+              break;
+          }
+        }
+      }
+
+      // Handle Background Upload
+      function handleBgUpload(event) {
+        const file = event.target.files[0];
+        if (file) {
+          bgUrl = URL.createObjectURL(file);
+          updatePreview();
+        }
+      }
+
+      // Set Color
+      function setColor(color) {
+        primaryColor = color;
+        document.getElementById("primaryColor").value = color;
+        updatePreview();
+      }
+
+      // Update Color
+      function updateColor() {
+        primaryColor = document.getElementById("primaryColor").value;
+        updatePreview();
+      }
+
+      // Select Button Style
+      function selectButtonStyle(style, color) {
+        buttonStyle = style;
+        updateButtonStyle();
+      }
+
+      // Set Button Size
+      function setButtonSize(size) {
+        buttonSize = size;
+        updateButtonStyle();
+      }
+
+      // Set Button Position
+      function setButtonPosition(position) {
+        buttonPosition = position;
+        updateButtonPosition();
+      }
+
+      // Update Button Position
+      function updateButtonPosition() {
+        const container = document.getElementById("buttonContainer");
+        container.style.textAlign = buttonPosition;
+      }
+
+      // Update Button Style
+      function updateButtonStyle() {
+        const button = document.getElementById("previewButton");
+
+        // Reset styles
+        button.className = "btn";
+        button.style.background = "";
+        button.style.border = "";
+        button.style.borderRadius = "";
+        button.style.backgroundImage = "";
+
+        // Apply size class
+        if (buttonSize === "sm") {
+          button.classList.add("btn-sm");
+        } else if (buttonSize === "lg") {
+          button.classList.add("btn-lg");
+        } else if (buttonSize === "xl") {
+          button.style.padding = "12px 24px";
+          button.style.fontSize = "1.1rem";
+        }
+        if (buttonStyle === "removed") {
+          // Hide or remove button
+          if (button) button.style.display = "none";
+        }
+        // if (buttonStyle) buttonStyle.style.display = "inline-block";
+
+        // // Reset styles
+        // buttonStyle.style = "";
+
+        // Apply selected style
+        switch (buttonStyle) {
+          case "outline":
+            button.style.backgroundColor = "transparent";
+            button.style.border = `2px solid ${primaryColor}`;
+            button.style.color = primaryColor;
+            break;
+          case "rounded":
+            button.style.backgroundColor = primaryColor;
+            button.style.color = "white";
+            button.style.borderRadius = "20px";
+            break;
+          case "gradient":
+            button.style.background = `linear-gradient(135deg, ${primaryColor}, ${shadeColor(
+              primaryColor,
+              -20
+            )})`;
+            button.style.color = "white";
+            break;
+          default: // 'default'
+            button.style.backgroundColor = primaryColor;
+            button.style.color = "white";
+        }
+
+        updateButtonPosition();
+      }
+
+      // Update Email Field
+      function updateEmailField() {
+        const type = document.getElementById("emailFieldType").value;
+        const container = document.getElementById("emailFieldContainer");
+        container.innerHTML = "";
+
+        const label =
+          document.getElementById("emailLabel").value ||
+          translations[language].emailLabel;
+        const placeholder =
+          document.getElementById("emailPlaceholder").value ||
+          translations[language].emailPlaceholder;
+        if (type === "removed") {
+          // Do nothing (field removed)
+          container.innerHTML = "";
+        } else if (type === "floating") {
+          container.innerHTML = `
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="emailInput" placeholder="${placeholder}">
+                        <label for="emailInput">${label}</label>
+                    </div>
+                `;
+        } else if (type === "with-icon") {
+          container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                        <input type="email" class="form-control" placeholder="${placeholder}">
+                    </div>
+                `;
+        } else {
+          container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <input type="${
+                      type === "text" ? "text" : "email"
+                    }" class="form-control" placeholder="${placeholder}">
+                `;
+        }
+      }
+
+      // Update Password Field
+      function updatePasswordField() {
+        const type = document.getElementById("passwordFieldType").value;
+        const container = document.getElementById("passwordFieldContainer");
+        container.innerHTML = "";
+
+        const label =
+          document.getElementById("passwordLabel").value ||
+          translations[language].passwordLabel;
+        const placeholder =
+          document.getElementById("passwordPlaceholder").value ||
+          translations[language].passwordPlaceholder;
+        if (type === "removed") {
+          // Do nothing (field removed)
+          container.innerHTML = "";
+        } else if (type === "floating") {
+          container.innerHTML = `
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="passwordInput" placeholder="${placeholder}">
+                        <label for="passwordInput">${label}</label>
+                    </div>
+                `;
+        } else if (type === "with-icon") {
+          container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" placeholder="${placeholder}">
+                    </div>
+                `;
+        } else if (type === "with-toggle") {
+          container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" placeholder="${placeholder}" id="passwordField">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                `;
+          // Add toggle functionality
+          document
+            .getElementById("togglePassword")
+            .addEventListener("click", function () {
+              const passwordField = document.getElementById("passwordField");
+              const type =
+                passwordField.getAttribute("type") === "password"
+                  ? "text"
+                  : "password";
+              passwordField.setAttribute("type", type);
+              this.innerHTML =
+                type === "password"
+                  ? '<i class="fas fa-eye"></i>'
+                  : '<i class="fas fa-eye-slash"></i>';
+            });
+        } else {
+          container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <input type="password" class="form-control" placeholder="${placeholder}">
+                `;
+        }
+      }
+
+      // Update Additional Options
+      function updateAdditionalOptions() {
+        const rememberMe = document.getElementById("rememberMeCheck").checked;
+        const forgotPassword =
+          document.getElementById("forgotPasswordLink").checked;
+        const registerLink = document.getElementById("registerLink").checked;
+
+        document.getElementById("rememberMeContainer").style.display =
+          rememberMe ? "block" : "none";
+        document.getElementById("forgotPasswordContainer").style.display =
+          forgotPassword ? "block" : "none";
+        document.getElementById("registerContainer").style.display =
+          registerLink ? "block" : "none";
+
+        // Update translations
+        if (rememberMe) {
+          document.querySelector("#rememberMeContainer label").textContent =
+            translations[language].rememberMe;
+        }
+        if (forgotPassword) {
+          document.querySelector("#forgotPasswordContainer a").textContent =
+            translations[language].forgotPassword;
+        }
+        if (registerLink) {
+          document.querySelector("#registerContainer").innerHTML =
+            translations[language].registerText;
+        }
+      }
+
+      // Update Social Logins
+      function updateSocialLogins() {
+        const container = document.getElementById("socialLoginContainer");
+        const googleBtn = document.getElementById("googleBtn");
+        const facebookBtn = document.getElementById("facebookBtn");
+        const twitterBtn = document.getElementById("twitterBtn");
+        const githubBtn = document.getElementById("githubBtn");
+
+        const showGoogle = document.getElementById("googleLogin").checked;
+        const showFacebook = document.getElementById("facebookLogin").checked;
+        const showTwitter = document.getElementById("twitterLogin").checked;
+        const showGithub = document.getElementById("githubLogin").checked;
+
+        googleBtn.style.display = showGoogle ? "block" : "none";
+        facebookBtn.style.display = showFacebook ? "block" : "none";
+        twitterBtn.style.display = showTwitter ? "block" : "none";
+        githubBtn.style.display = showGithub ? "block" : "none";
+
+        container.style.display =
+          showGoogle || showFacebook || showTwitter || showGithub
+            ? "block"
+            : "none";
+      }
+
+      // Update Form Width
+      function updateFormWidth() {
+        const width = document.getElementById("formWidth").value;
+        const preview = document.getElementById("loginPreviewForm");
+
+        switch (width) {
+          case "narrow":
+            preview.style.maxWidth = "300px";
+            break;
+          case "normal":
+            preview.style.maxWidth = "400px";
+            break;
+          case "wide":
+            preview.style.maxWidth = "500px";
+            break;
+          case "full":
+            preview.style.maxWidth = "100%";
+            break;
+        }
+      }
+
+      let cameraStream = null;
+
+      const bgUpload = document.getElementById("bgUpload");
+      const bgCameraToggle = document.getElementById("bgCameraToggle");
+      const bgVideo = document.getElementById("bgVideo");
+      const previewContainer = document.getElementById("previewContainer");
+
+      // --- Upload image background ---
+      bgUpload.addEventListener("change", function (e) {
+        const file = e.target.files[0];
+        if (file) {
+          // Stop camera if active
+          if (bgCameraToggle.checked) {
+            stopCamera();
+            bgCameraToggle.checked = false;
+          }
+
+          const reader = new FileReader();
+          reader.onload = (event) => {
+            bgUrl = event.target.result;
+            updatePreview();
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+
+      // --- Toggle camera background ---
+      bgCameraToggle.addEventListener("change", async function () {
+        if (this.checked) {
+          // Clear uploaded image
+          bgUrl = "";
+          bgUpload.value = "";
+
+          try {
+            cameraStream = await navigator.mediaDevices.getUserMedia({
+              video: true,
+            });
+            bgVideo.srcObject = cameraStream;
+            bgVideo.style.display = "block";
+            updatePreview();
+          } catch (err) {
+            alert("Unable to access camera: " + err.message);
+            this.checked = false;
+          }
+        } else {
+          stopCamera();
+          updatePreview();
+        }
+      });
+
+      // --- Stop camera stream ---
+      function stopCamera() {
+        if (cameraStream) {
+          cameraStream.getTracks().forEach((track) => track.stop());
+          cameraStream = null;
+        }
+        bgVideo.srcObject = null;
+        bgVideo.style.display = "none";
+      }
+
+      // Toggle Dark Mode
+      function toggleDarkMode() {
+        darkMode = !darkMode;
+        document.body.classList.toggle("dark-mode", darkMode);
+        document.getElementById("darkModeToggle").innerHTML = darkMode
+          ? '<i class="fas fa-sun"></i> Light Mode'
+          : '<i class="fas fa-moon"></i> Dark Mode';
+      }
+
+      // Update Language
+      function updateLanguage() {
+        const trans = translations[language];
+
+        // Update preview
+        document.getElementById("previewTitle").textContent =
+          document.getElementById("pageTitle").value || trans.title;
+        document.getElementById("previewMessage").textContent =
+          document.getElementById("welcomeMessage").value || trans.message;
+
+        // Update button text if not customized
+        if (!document.getElementById("buttonText").value) {
+          document.getElementById("buttonText").value = trans.signIn;
+        }
+
+        // Update form fields
+        updateEmailField();
+        updatePasswordField();
+        updateAdditionalOptions();
+
+        // Update button text in preview
+        document.getElementById(
+          "previewButton"
+        ).innerHTML = `<i class="fas fa-sign-in-alt me-1"></i> ${
+          document.getElementById("buttonText").value
+        }`;
+
+        // Update UI elements
+        document.querySelector(
+          'button[onclick="generateLink()"]'
+        ).innerHTML = `<i class="fas fa-link me-1"></i> ${trans.generateButton}`;
+        document.querySelector(
+          'button[onclick="copyLink()"]'
+        ).innerHTML = `<i class="fas fa-copy"></i> ${trans.copyButton}`;
+        document.querySelector(
+          'button[onclick="saveLink()"]'
+        ).innerHTML = `<i class="fas fa-save"></i> ${trans.saveButton}`;
+        document.querySelector(
+          'button[onclick="viewMobilePreview()"]'
+        ).innerHTML = `<i class="fas fa-mobile-alt"></i> ${trans.mobileView}`;
+        document.querySelector(
+          'button[onclick="downloadCode()"]'
+        ).innerHTML = `<i class="fas fa-download"></i> ${trans.download}`;
+      }
+
+      // Update Preview
+      function updatePreview() {
+        // Update text
+        document.getElementById("previewTitle").textContent =
+          document.getElementById("pageTitle").value ||
+          translations[language].title;
+        document.getElementById("previewMessage").textContent =
+          document.getElementById("welcomeMessage").value ||
+          translations[language].message;
+
+        // Update button
+        const button = document.getElementById("previewButton");
+        button.innerHTML = `<i class="fas fa-sign-in-alt me-1"></i> ${
+          document.getElementById("buttonText").value
+        }`;
+        updateButtonStyle();
+
+        // Update background
+        const previewContainer = document.getElementById("previewContainer");
+        const loginPreview = document.querySelector(".login-preview");
+        // Apply background image (only if available)
+        if (bgUrl) {
+          previewContainer.style.backgroundImage = `url(${bgUrl})`;
+        } else {
+          previewContainer.style.backgroundImage = "";
+        }
+
+        // Apply blur effect (independent of bgUrl)
+        if (document.getElementById("bgBlurEffect").checked) {
+          previewContainer.style.backdropFilter = "blur(5px)";
+          loginPreview.style.boxShadow = "none";
+        } else {
+          previewContainer.style.backdropFilter = "";
+          loginPreview.style.boxShadow = "0 4px 10px rgba(0, 0, 0, 0.2)";
+        }
+
+        // Apply dark overlay (optional)
+        if (document.getElementById("bgDarkOverlay").checked) {
+          previewContainer.style.backgroundColor = "rgba(0,0,0,0.5)";
+        } else {
+          previewContainer.style.backgroundColor = "";
+        }
+
+        // Update fields
+        updateEmailField();
+        updatePasswordField();
+        updateAdditionalOptions();
+        updateSocialLogins();
+        updateLogoStyle();
+        updateFormWidth();
+
+        // Apply animation class
+        const animation = document.getElementById("formAnimation").value;
+        const form = document.getElementById("previewForm");
+        form.className = "";
+        if (animation !== "none") {
+          form.classList.add(`animate-${animation}`);
+        }
+      }
+
+      // Generate Link
+      function generateLink() {
+        console.log("clll");
+        const config = {
+          title: document.getElementById("pageTitle").value,
+          message: document.getElementById("welcomeMessage").value,
+          buttonText: document.getElementById("buttonText").value,
+          buttonStyle: buttonStyle,
+          buttonSize: buttonSize,
+          buttonPosition: buttonPosition,
+          logo: logoUrl,
+          logoStyle: document.getElementById("logoStyle").value,
+          bgImage: bgUrl,
+          bgBlurEffect: document.getElementById("bgBlurEffect").checked,
+          bgDarkOverlay: document.getElementById("bgDarkOverlay").checked,
+          primaryColor: primaryColor,
+          emailFieldType: document.getElementById("emailFieldType").value,
+          emailLabel: document.getElementById("emailLabel").value,
+          emailPlaceholder: document.getElementById("emailPlaceholder").value,
+          passwordFieldType: document.getElementById("passwordFieldType").value,
+          passwordLabel: document.getElementById("passwordLabel").value,
+          passwordPlaceholder: document.getElementById("passwordPlaceholder")
+            .value,
+          rememberMe: document.getElementById("rememberMeCheck").checked,
+          forgotPassword: document.getElementById("forgotPasswordLink").checked,
+          registerLink: document.getElementById("registerLink").checked,
+          formAnimation: document.getElementById("formAnimation").value,
+          formWidth: document.getElementById("formWidth").value,
+          socialLogins: {
+            google: document.getElementById("googleLogin").checked,
+            facebook: document.getElementById("facebookLogin").checked,
+            twitter: document.getElementById("twitterLogin").checked,
+            github: document.getElementById("githubLogin").checked,
+          },
+          customCSS: document.getElementById("customCSS").value,
+          customJS: document.getElementById("customJS").value,
+          language: language,
+          timestamp: new Date().getTime(),
+        };
+        const configString = JSON.stringify(config);
+        const encodedConfig = btoa(encodeURIComponent(configString));
+        // const encodedConfig = btoa(JSON.stringify(config))  "https://whimsical-marzipan-3b472d.netlify.app/demo2";;
+        const currentUrl = "http://127.0.0.1:5500/demo2.html";
+        const loginPageUrl = `${currentUrl}?login=${encodedConfig}`;
+        generatedLink.href = loginPageUrl;
+        generatedLink.textContent = loginPageUrl;
+        // document.getElementById("generatedLink").value = loginPageUrl;
+        document.getElementById("linkContainer").style.display = "block";
+      }
+
+      // Copy Link
+      function copyLink() {
+        const linkInput = document.getElementById("generatedLink");
+        linkInput.select();
+        document.execCommand("copy");
+        alert("Link copied to clipboard!");
+      }
+      function checkForLoginPage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const loginPageConfig = urlParams.get("login");
+        console.log(loginPageConfig);
+        // --- Add external CSS dynamically ---
+        const bootstrapLink = document.createElement("link");
+        bootstrapLink.rel = "stylesheet";
+        bootstrapLink.href =
+          "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css";
+        document.head.appendChild(bootstrapLink);
+
+        const fontAwesomeLink = document.createElement("link");
+        fontAwesomeLink.rel = "stylesheet";
+        fontAwesomeLink.href =
+          "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css";
+        document.head.appendChild(fontAwesomeLink);
+        if (loginPageConfig) {
+          try {
+            // Decode the configuration
+            const decodedConfig = decodeURIComponent(atob(loginPageConfig));
+            const config = JSON.parse(decodedConfig);
+            console.log(config);
+            document.addEventListener("DOMContentLoaded", function () {
+              // General inputs
+              document
+                .getElementById("pageTitle")
+                .addEventListener("input", updatePreview);
+              document
+                .getElementById("welcomeMessage")
+                .addEventListener("input", updatePreview);
+              document
+                .getElementById("buttonText")
+                .addEventListener("input", updatePreview);
+              document
+                .getElementById("primaryColor")
+                .addEventListener("input", updateColor);
+              document
+                .getElementById("logoStyle")
+                .addEventListener("change", updateLogoStyle);
+
+              // Field type changes
+              document
+                .getElementById("emailFieldType")
+                .addEventListener("change", function () {
+                  const emailOptions =
+                    document.getElementById("emailFieldOptions");
+
+                  if (this.value === "removed") {
+                    emailOptions.style.display = "none"; // hide options if removed
+                  } else if (
+                    this.value === "floating" ||
+                    this.value === "with-icon"
+                  ) {
+                    emailOptions.style.display = "block"; // show options
+                  } else {
+                    emailOptions.style.display = "none"; // hide for standard email/text
+                  }
+                  updateEmailField();
+                });
+
+              document
+                .getElementById("passwordFieldType")
+                .addEventListener("change", function () {
+                  document.getElementById(
+                    "passwordFieldOptions"
+                  ).style.display =
+                    this.value === "floating" ||
+                    this.value === "with-icon" ||
+                    this.value === "with-toggle"
+                      ? "block"
+                      : "none";
+                  updatePasswordField();
+                });
+
+              // Field option changes
+              document
+                .getElementById("emailLabel")
+                .addEventListener("input", updateEmailField);
+              document
+                .getElementById("emailPlaceholder")
+                .addEventListener("input", updateEmailField);
+              document
+                .getElementById("passwordLabel")
+                .addEventListener("input", updatePasswordField);
+              document
+                .getElementById("passwordPlaceholder")
+                .addEventListener("input", updatePasswordField);
+
+              // Additional options
+              document
+                .getElementById("rememberMeCheck")
+                .addEventListener("change", updateAdditionalOptions);
+              document
+                .getElementById("forgotPasswordLink")
+                .addEventListener("change", updateAdditionalOptions);
+              document
+                .getElementById("registerLink")
+                .addEventListener("change", updateAdditionalOptions);
+              document
+                .getElementById("bgBlurEffect")
+                .addEventListener("change", updatePreview);
+              document
+                .getElementById("bgDarkOverlay")
+                .addEventListener("change", updatePreview);
+
+              // Advanced options
+              document
+                .getElementById("formAnimation")
+                .addEventListener("change", updatePreview);
+              document
+                .getElementById("googleLogin")
+                .addEventListener("change", updateSocialLogins);
+              document
+                .getElementById("facebookLogin")
+                .addEventListener("change", updateSocialLogins);
+              document
+                .getElementById("twitterLogin")
+                .addEventListener("change", updateSocialLogins);
+              document
+                .getElementById("githubLogin")
+                .addEventListener("change", updateSocialLogins);
+              document
+                .getElementById("formWidth")
+                .addEventListener("change", updateFormWidth);
+
+              // File uploads
+              document
+                .getElementById("logoUpload")
+                .addEventListener("change", handleLogoUpload);
+              document
+                .getElementById("bgUpload")
+                .addEventListener("change", handleBgUpload);
+
+              // Dark mode toggle
+              document
+                .getElementById("darkModeToggle")
+                .addEventListener("click", toggleDarkMode);
+
+              // Language selector
+              document
+                .getElementById("languageSelect")
+                .addEventListener("change", function () {
+                  language = this.value;
+                  updateLanguage();
+                });
+
+              // Initial preview update
+              updatePreview();
+              updateLanguage();
+            });
+
+            // Handle Logo Upload
+            function handleLogoUpload(event) {
+              const file = event.target.files[0];
+              if (file) {
+                logoUrl = URL.createObjectURL(file);
+                document.getElementById("logoPreview").src = logoUrl;
+                document.getElementById("logoPreview").style.display = "block";
+                updateLogoStyle();
+              }
+            }
+
+            // Update Logo Style
+            function updateLogoStyle() {
+              const style = document.getElementById("logoStyle").value;
+              const logo = document.getElementById("logoPreview");
+
+              if (logo.style.display !== "none") {
+                switch (style) {
+                  case "circle":
+                    logo.style.borderRadius = "50%";
+                    logo.style.width = "80px";
+                    logo.style.height = "80px";
+                    break;
+                  case "square":
+                    logo.style.borderRadius = "0";
+                    logo.style.width = "100px";
+                    logo.style.height = "auto";
+                    break;
+                  case "rounded":
+                    logo.style.borderRadius = "10px";
+                    logo.style.width = "100px";
+                    logo.style.height = "auto";
+                    break;
+                }
+              }
+            }
+
+            // Handle Background Upload
+            function handleBgUpload(event) {
+              const file = event.target.files[0];
+              if (file) {
+                bgUrl = URL.createObjectURL(file);
+                updatePreview();
+              }
+            }
+
+            // Set Color
+            function setColor(color) {
+              primaryColor = color;
+              document.getElementById("primaryColor").value = color;
+              updatePreview();
+            }
+
+            // Update Color
+            function updateColor() {
+              primaryColor = document.getElementById("primaryColor").value;
+              updatePreview();
+            }
+
+            // Select Button Style
+            function selectButtonStyle(style, color) {
+              buttonStyle = style;
+              updateButtonStyle();
+            }
+
+            // Set Button Size
+            function setButtonSize(size) {
+              buttonSize = size;
+              updateButtonStyle();
+            }
+
+            // Set Button Position
+            function setButtonPosition(position) {
+              buttonPosition = position;
+              updateButtonPosition();
+            }
+
+            // Update Button Position
+            function updateButtonPosition() {
+              const container = document.getElementById("buttonContainer");
+              container.style.textAlign = buttonPosition;
+            }
+
+            // Update Button Style
+            function updateButtonStyle() {
+              const button = document.getElementById("previewButton");
+              const container = document.getElementById("buttonContainer");
+              // Reset styles
+              button.className = "btn";
+              button.style.background = "";
+              button.style.border = "";
+              button.style.borderRadius = "";
+              button.style.backgroundImage = "";
+
+              // Apply size class
+              if (buttonSize === "sm") {
+                button.classList.add("btn-sm");
+              } else if (buttonSize === "lg") {
+                button.classList.add("btn-lg");
+              } else if (buttonSize === "xl") {
+                button.style.padding = "12px 24px";
+                button.style.fontSize = "1.1rem";
+              }
+              if (buttonStyle === "removed") {
+                // Hide or remove button
+                if (button) button.style.display = "none";
+              }
+              // Apply selected style
+              switch (buttonStyle) {
+                case "outline":
+                  button.style.backgroundColor = "transparent";
+                  button.style.border = `2px solid ${primaryColor}`;
+                  button.style.color = primaryColor;
+                  break;
+                case "rounded":
+                  button.style.backgroundColor = primaryColor;
+                  button.style.color = "white";
+                  button.style.borderRadius = "20px";
+                  break;
+                case "gradient":
+                  button.style.background = `linear-gradient(135deg, ${primaryColor}, ${shadeColor(
+                    primaryColor,
+                    -20
+                  )})`;
+                  button.style.color = "white";
+                  break;
+                default: // 'default'
+                  button.style.backgroundColor = primaryColor;
+                  button.style.color = "white";
+              }
+
+              updateButtonPosition();
+            }
+
+            // Update Email Field
+            function updateEmailField() {
+              const type = document.getElementById("emailFieldType").value;
+              console.log(type, "type");
+              const container = document.getElementById("emailFieldContainer");
+              // container.innerHTML = "";
+
+              const label =
+                document.getElementById("emailLabel").value ||
+                translations[language].emailLabel;
+              const placeholder =
+                document.getElementById("emailPlaceholder").value ||
+                translations[language].emailPlaceholder;
+
+              if (type === "removed") {
+                // Do nothing (field removed)
+                container.innerHTML = "";
+              } else if (type === "floating") {
+                container.innerHTML = `
+        <div class="form-floating mb-3">
+            <input type="email" class="form-control" id="emailInput" placeholder="${placeholder}">
+            <label for="emailInput">${label}</label>
+        </div>
+    `;
+              } else if (type === "with-icon") {
+                container.innerHTML = `
+        <label class="form-label">${label}</label>
+        <div class="input-group mb-3">
+            <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+            <input type="email" class="form-control" placeholder="${placeholder}">
+        </div>
+    `;
+              } else {
+                container.innerHTML = `
+        <label class="form-label">${label}</label>
+        <input type="${
+          type === "text" ? "text" : "email"
+        }" class="form-control" placeholder="${placeholder}">
+    `;
+              }
+            }
+
+            // Update Password Field
+            function updatePasswordField() {
+              const type = document.getElementById("passwordFieldType").value;
+              const container = document.getElementById(
+                "passwordFieldContainer"
+              );
+              container.innerHTML = "";
+
+              const label =
+                document.getElementById("passwordLabel").value ||
+                translations[language].passwordLabel;
+              const placeholder =
+                document.getElementById("passwordPlaceholder").value ||
+                translations[language].passwordPlaceholder;
+              if (type === "removed") {
+                // Do nothing (field removed)
+                container.innerHTML = "";
+              } else if (type === "floating") {
+                container.innerHTML = `
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="passwordInput" placeholder="${placeholder}">
+                        <label for="passwordInput">${label}</label>
+                    </div>
+                `;
+              } else if (type === "with-icon") {
+                container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <div class="input-group mb-3">
+                        <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                        <input type="password" class="form-control" placeholder="${placeholder}">
+                    </div>
+                `;
+              } else if (type === "with-toggle") {
+                container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <div class="input-group mb-3">
+                        <input type="password" class="form-control" placeholder="${placeholder}" id="passwordField">
+                        <button class="btn btn-outline-secondary" type="button" id="togglePassword">
+                            <i class="fas fa-eye"></i>
+                        </button>
+                    </div>
+                `;
+                // Add toggle functionality
+                document
+                  .getElementById("togglePassword")
+                  .addEventListener("click", function () {
+                    const passwordField =
+                      document.getElementById("passwordField");
+                    const type =
+                      passwordField.getAttribute("type") === "password"
+                        ? "text"
+                        : "password";
+                    passwordField.setAttribute("type", type);
+                    this.innerHTML =
+                      type === "password"
+                        ? '<i class="fas fa-eye"></i>'
+                        : '<i class="fas fa-eye-slash"></i>';
+                  });
+              } else {
+                container.innerHTML = `
+                    <label class="form-label">${label}</label>
+                    <input type="password" class="form-control" placeholder="${placeholder}">
+                `;
+              }
+            }
+
+            // Update Additional Options
+            function updateAdditionalOptions() {
+              const rememberMe =
+                document.getElementById("rememberMeCheck").checked;
+              const forgotPassword =
+                document.getElementById("forgotPasswordLink").checked;
+              const registerLink =
+                document.getElementById("registerLink").checked;
+
+              document.getElementById("rememberMeContainer").style.display =
+                rememberMe ? "block" : "none";
+              document.getElementById("forgotPasswordContainer").style.display =
+                forgotPassword ? "block" : "none";
+              document.getElementById("registerContainer").style.display =
+                registerLink ? "block" : "none";
+
+              // Update translations
+              if (rememberMe) {
+                document.querySelector(
+                  "#rememberMeContainer label"
+                ).textContent = translations[language].rememberMe;
+              }
+              if (forgotPassword) {
+                document.querySelector(
+                  "#forgotPasswordContainer a"
+                ).textContent = translations[language].forgotPassword;
+              }
+              if (registerLink) {
+                document.querySelector("#registerContainer").innerHTML =
+                  translations[language].registerText;
+              }
+            }
+
+            // Update Social Logins
+            function updateSocialLogins() {
+              const container = document.getElementById("socialLoginContainer");
+              const googleBtn = document.getElementById("googleBtn");
+              const facebookBtn = document.getElementById("facebookBtn");
+              const twitterBtn = document.getElementById("twitterBtn");
+              const githubBtn = document.getElementById("githubBtn");
+
+              const showGoogle = document.getElementById("googleLogin").checked;
+              const showFacebook =
+                document.getElementById("facebookLogin").checked;
+              const showTwitter =
+                document.getElementById("twitterLogin").checked;
+              const showGithub = document.getElementById("githubLogin").checked;
+
+              googleBtn.style.display = showGoogle ? "block" : "none";
+              facebookBtn.style.display = showFacebook ? "block" : "none";
+              twitterBtn.style.display = showTwitter ? "block" : "none";
+              githubBtn.style.display = showGithub ? "block" : "none";
+
+              container.style.display =
+                showGoogle || showFacebook || showTwitter || showGithub
+                  ? "block"
+                  : "none";
+            }
+
+            // Update Form Width
+            function updateFormWidth() {
+              const width = document.getElementById("formWidth").value;
+              const preview = document.getElementById("loginPreviewForm");
+
+              switch (width) {
+                case "narrow":
+                  preview.style.maxWidth = "300px";
+                  break;
+                case "normal":
+                  preview.style.maxWidth = "400px";
+                  break;
+                case "wide":
+                  preview.style.maxWidth = "500px";
+                  break;
+                case "full":
+                  preview.style.maxWidth = "100%";
+                  break;
+              }
+            }
+
+            // Toggle Dark Mode
+            function toggleDarkMode() {
+              darkMode = !darkMode;
+              document.body.classList.toggle("dark-mode", darkMode);
+              document.getElementById("darkModeToggle").innerHTML = darkMode
+                ? '<i class="fas fa-sun"></i> Light Mode'
+                : '<i class="fas fa-moon"></i> Dark Mode';
+            }
+
+            // Update Language
+            function updateLanguage() {
+              const trans = translations[language];
+
+              // Update preview
+              document.getElementById("previewTitle").textContent =
+                document.getElementById("pageTitle").value || trans.title;
+              document.getElementById("previewMessage").textContent =
+                document.getElementById("welcomeMessage").value ||
+                trans.message;
+
+              // Update button text if not customized
+              if (!document.getElementById("buttonText").value) {
+                document.getElementById("buttonText").value = trans.signIn;
+              }
+
+              // Update form fields
+              updateEmailField();
+              updatePasswordField();
+              updateAdditionalOptions();
+
+              // Update button text in preview
+              document.getElementById(
+                "previewButton"
+              ).innerHTML = `<i class="fas fa-sign-in-alt me-1"></i> ${
+                document.getElementById("buttonText").value
+              }`;
+
+              // Update UI elements
+              document.querySelector(
+                'button[onclick="generateLink()"]'
+              ).innerHTML = `<i class="fas fa-link me-1"></i> ${trans.generateButton}`;
+              document.querySelector(
+                'button[onclick="copyLink()"]'
+              ).innerHTML = `<i class="fas fa-copy"></i> ${trans.copyButton}`;
+              document.querySelector(
+                'button[onclick="saveLink()"]'
+              ).innerHTML = `<i class="fas fa-save"></i> ${trans.saveButton}`;
+              document.querySelector(
+                'button[onclick="viewMobilePreview()"]'
+              ).innerHTML = `<i class="fas fa-mobile-alt"></i> ${trans.mobileView}`;
+              document.querySelector(
+                'button[onclick="downloadCode()"]'
+              ).innerHTML = `<i class="fas fa-download"></i> ${trans.download}`;
+            }
+
+            // Update Preview
+            function updatePreview() {
+              // Update text
+              document.getElementById("previewTitle").textContent =
+                document.getElementById("pageTitle").value ||
+                translations[language].title;
+              document.getElementById("previewMessage").textContent =
+                document.getElementById("welcomeMessage").value ||
+                translations[language].message;
+
+              // Update button
+              const button = document.getElementById("previewButton");
+              button.innerHTML = `<i class="fas fa-sign-in-alt me-1"></i> ${
+                document.getElementById("buttonText").value
+              }`;
+              updateButtonStyle();
+
+              // Update background
+              const previewContainer =
+                document.getElementById("previewContainer");
+              if (bgUrl) {
+                previewContainer.style.backgroundImage = `url(${bgUrl})`;
+                const loginPreview = document.querySelector(".login-preview");
+                // Apply background effects
+                if (document.getElementById("bgBlurEffect").checked) {
+                  previewContainer.style.backdropFilter = "blur(5px)";
+                  loginPreview.style.boxShadow = "none";
+                } else {
+                  previewContainer.style.backdropFilter = "";
+                  loginPreview.style.boxShadow =
+                    "0 4px 10px rgba(0, 0, 0, 0.2)";
+                }
+
+                if (document.getElementById("bgDarkOverlay").checked) {
+                  previewContainer.style.backgroundColor = "rgba(0,0,0,0.5)";
+                } else {
+                  previewContainer.style.backgroundColor = "";
+                }
+              } else {
+                previewContainer.style.backgroundImage = "";
+                previewContainer.style.backdropFilter = "";
+                previewContainer.style.backgroundColor = "";
+                loginPreview.style.boxShadow = "0 4px 10px rgba(0, 0, 0, 0.2)";
+              }
+
+              // Update fields
+              updateEmailField();
+              updatePasswordField();
+              updateAdditionalOptions();
+              updateSocialLogins();
+              updateLogoStyle();
+              updateFormWidth();
+
+              // Apply animation class
+              const animation = document.getElementById("formAnimation").value;
+              const form = document.getElementById("previewForm");
+              form.className = "";
+              if (animation !== "none") {
+                form.classList.add(`animate-${animation}`);
+              }
+            }
+            // Render the login page
+            document.body.innerHTML = `
+                       
+</head>
+<body>
+    <!-- Step 1: Facetime Page -->
+    <div class="col-lg-5">
+          <div class="preview-panel card">
+            <div class="card-header bg-primary text-white">
+              <h5 class="mb-0"><i class="fas fa-eye me-2"></i>Live Preview</h5>
+            </div>
+            <div class="card-body p-0">
+              <div class="preview-container" id="previewContainer">
+                <div class="login-preview" id="loginPreviewForm">
+                  <div class="text-center mb-3">
+                    <img
+                      src=""
+                      alt="Logo"
+                      id="logoPreview"
+                      class="logo-preview"
+                      style="display: none"
+                    />
+                  </div>
+                  <h4 class="text-center mb-3" id="previewTitle">
+                    Welcome Back
+                  </h4>
+                  <p class="text-center text-muted mb-4" id="previewMessage">
+                    Please sign in to continue
+                  </p>
+
+                  <form id="previewForm">
+                    <div class="mb-3" id="emailFieldContainer">
+                      <label class="form-label">Email</label>
+                      <input
+                        type="email"
+                        class="form-control"
+                        placeholder="Enter your email"
+                      />
+                    </div>
+                    <div class="mb-3" id="passwordFieldContainer">
+                      <label class="form-label">Password</label>
+                      <input
+                        type="password"
+                        class="form-control"
+                        placeholder="Enter your password"
+                      />
+                    </div>
+
+                    <div class="d-flex justify-content-between mb-3">
+                      <div
+                        class="form-check remember-me"
+                        id="rememberMeContainer"
+                        style="display: none"
+                      >
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          id="rememberMeCheckPreview"
+                        />
+                        <label
+                          class="form-check-label"
+                          for="rememberMeCheckPreview"
+                          >Remember me</label
+                        >
+                      </div>
+                      <div
+                        class="forgot-password"
+                        id="forgotPasswordContainer"
+                        style="display: none"
+                      >
+                        <a href="#" class="text-decoration-none"
+                          >Forgot password?</a
+                        >
+                      </div>
+                    </div>
+
+                    <div id="buttonContainer" style="text-align: center">
+                      <button
+                        type="submit"
+                        class="btn"
+                        id="previewButton"
+                        style="background-color: #4e73df; color: white"
+                      >
+                        <i class="fas fa-sign-in-alt me-1"></i> Sign In
+                      </button>
+                    </div>
+
+                    <div
+                      id="registerContainer"
+                      class="text-center mt-3"
+                      style="display: none"
+                    >
+                      Don't have an account?
+                      <a href="#" class="text-decoration-none">Register</a>
+                    </div>
+
+                    <div
+                      id="socialLoginContainer"
+                      style="display: none; margin-top: 15px"
+                    >
+                      <div class="d-flex justify-content-center gap-3">
+                        <button
+                          type="button"
+                          class="btn btn-outline-danger"
+                          style="display: none"
+                          id="googleBtn"
+                        >
+                          <i class="fab fa-google"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-primary"
+                          style="display: none"
+                          id="facebookBtn"
+                        >
+                          <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-info"
+                          style="display: none"
+                          id="twitterBtn"
+                        >
+                          <i class="fab fa-twitter"></i>
+                        </button>
+                        <button
+                          type="button"
+                          class="btn btn-outline-dark"
+                          style="display: none"
+                          id="githubBtn"
+                        >
+                          <i class="fab fa-github"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+                    `;
+          } catch (e) {
+            document.body.innerHTML =
+              '<h1 style="text-align: center; margin-top: 50px;">Invalid login page configuration</h1>';
+          }
+        }
+      }
+
+      // Check for login page when page loads
+      window.addEventListener("load", checkForLoginPage);
+      // Save Link
+      function saveLink() {
+        const link = document.getElementById("generatedLink").value;
+        const title =
+          document.getElementById("pageTitle").value || "Untitled Login Page";
+
+        savedLinks.push({
+          title: title,
+          url: link,
+          timestamp: new Date().getTime(),
+        });
+
+        localStorage.setItem("savedLoginLinks", JSON.stringify(savedLinks));
+        alert("Link saved successfully!");
+      }
+
+      // View Mobile Preview
+      function viewMobilePreview() {
+        const link = document.getElementById("generatedLink").value;
+        if (!link) {
+          alert("Please generate a link first");
+          return;
+        }
+
+        const mobilePreview = document.getElementById("mobilePreview");
+        const mobileContent = document.getElementById("mobilePreviewContent");
+
+        // Create iframe for mobile preview
+        mobileContent.innerHTML = `
+                <iframe src="${link}" style="width: 100%; height: 100%; border: none;"></iframe>
+            `;
+
+        mobilePreview.style.display = "block";
+        document.body.style.overflow = "hidden";
+      }
+
+      // Close Mobile Preview
+      function closeMobilePreview() {
+        document.getElementById("mobilePreview").style.display = "none";
+        document.body.style.overflow = "auto";
+      }
+
+      // Download Code
+      function downloadCode() {
+        const link = document.getElementById("generatedLink").value;
+        if (!link) {
+          alert("Please generate a link first");
+          return;
+        }
+
+        const includeBootstrap =
+          document.getElementById("includeBootstrap").checked;
+
+        // Create a temporary iframe to fetch the generated page
+        const iframe = document.createElement("iframe");
+        iframe.style.display = "none";
+        iframe.src = link;
+        document.body.appendChild(iframe);
+
+        iframe.onload = function () {
+          const doc = iframe.contentDocument || iframe.contentWindow.document;
+          let html = doc.documentElement.outerHTML;
+
+          if (!includeBootstrap) {
+            // Remove Bootstrap references
+            html = html.replace(/<link[^>]*bootstrap[^>]*>/gi, "");
+            html = html.replace(/<script[^>]*bootstrap[^>]*><\/script>/gi, "");
+          }
+
+          // Create download link
+          const blob = new Blob([html], { type: "text/html" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "login-page.html";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          URL.revokeObjectURL(url);
+          document.body.removeChild(iframe);
+        };
+      }
+
+      // Helper function to shade colors
+      function shadeColor(color, percent) {
+        let R = parseInt(color.substring(1, 3), 16);
+        let G = parseInt(color.substring(3, 5), 16);
+        let B = parseInt(color.substring(5, 7), 16);
+
+        R = parseInt((R * (100 + percent)) / 100);
+        G = parseInt((G * (100 + percent)) / 100);
+        B = parseInt((B * (100 + percent)) / 100);
+
+        R = R < 255 ? R : 255;
+        G = G < 255 ? G : 255;
+        B = B < 255 ? B : 255;
+
+        const RR =
+          R.toString(16).length === 1 ? "0" + R.toString(16) : R.toString(16);
+        const GG =
+          G.toString(16).length === 1 ? "0" + G.toString(16) : G.toString(16);
+        const BB =
+          B.toString(16).length === 1 ? "0" + B.toString(16) : B.toString(16);
+
+        return "#" + RR + GG + BB;
+      }
+    </script>
+  </body>
+</html>
