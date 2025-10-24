@@ -239,9 +239,22 @@
             loginPreview.style.boxShadow = "none";
           } else {
             // Blur is disabled
+
             previewContainer.style.backdropFilter = "";
             loginPreview.style.boxShadow = "0 4px 10px rgba(0, 0, 0, 0.2)";
           }
+          if (config.bgDarkOverlay) {
+            // Blur is enabled
+            previewContainer.style.backdropFilter = "blur(5px)";
+            loginPreview.style.display = "none";
+          } else {
+            // Blur is disabled
+
+            previewContainer.style.backdropFilter = "";
+            loginPreview.style.boxShadow = "0 4px 10px rgba(0, 0, 0, 0.2)";
+            loginPreview.style.display = "block";
+          }
+
           if (config.buttonStyle === "removed") {
             // Hide or remove button
             if (size) size.style.display = "none";
@@ -376,7 +389,7 @@
               ? "block"
               : "none";
           // Apply preview styles
-          updatePreview();
+          // updatePreview(config);
         } catch (e) {
           document.body.innerHTML =
             '<h1 style="text-align:center;margin-top:50px;">Invalid login page configuration</h1>';
@@ -481,13 +494,15 @@
       }
 
       // Update Preview (background & button color)
-      function updatePreview() {
-        const previewContainer = document.getElementById("previewContainer");
-        if (bgUrl) previewContainer.style.backgroundImage = `url(${bgUrl})`;
-        const btn = document.getElementById("previewButton");
-        btn.style.backgroundColor = primaryColor;
-        btn.style.color = "white";
-      }
+      // function updatePreview(config = {}) {
+      //   const previewContainer = document.getElementById("previewContainer");
+
+      //   if (config?.bgImage)
+      //     previewContainer.style.backgroundImage = `url(${config.bgImage})`;
+      //   const btn = document.getElementById("previewButton");
+      //   btn.style.backgroundColor = primaryColor;
+      //   btn.style.color = "white";
+      // }
 
       // Initialize
       checkForLoginPage();

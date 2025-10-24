@@ -1543,8 +1543,10 @@ Please sign in to continue</textarea
         // Apply dark overlay (optional)
         if (document.getElementById("bgDarkOverlay").checked) {
           previewContainer.style.backgroundColor = "rgba(0,0,0,0.5)";
+          loginPreview.style.display = "none";
         } else {
           previewContainer.style.backgroundColor = "";
+          loginPreview.style.display = "block";
         }
 
         // Update fields
@@ -1606,10 +1608,11 @@ Please sign in to continue</textarea
         const configString = JSON.stringify(config);
         const encodedConfig = btoa(encodeURIComponent(configString));
         // const encodedConfig = btoa(JSON.stringify(config))  "https://whimsical-marzipan-3b472d.netlify.app/demo2";;
-        const currentUrl = "http://127.0.0.1:5500/demo2.html";
+        const currentUrl = "http://127.0.0.1:5502/demo2.html";
         const loginPageUrl = `${currentUrl}?login=${encodedConfig}`;
-        generatedLink.href = loginPageUrl;
-        generatedLink.textContent = loginPageUrl;
+        const live = loginPageUrl;
+        generatedLink.href = live;
+        generatedLink.textContent = live;
         // document.getElementById("generatedLink").value = loginPageUrl;
         document.getElementById("linkContainer").style.display = "block";
       }
